@@ -12,12 +12,21 @@ import com.ashitakalax.mathsprint.data.repository.RoomProgressRepository
 import com.ashitakalax.mathsprint.domain.gamification.AppTheme
 import com.ashitakalax.mathsprint.domain.gamification.Avatar
 import com.ashitakalax.mathsprint.domain.gamification.Badge
+import com.ashitakalax.mathsprint.domain.gamification.DiamondRules
+import com.ashitakalax.mathsprint.domain.generator.MathProblemGenerator
 import com.ashitakalax.mathsprint.domain.model.Difficulty
 import com.ashitakalax.mathsprint.domain.model.GameMode
+import com.ashitakalax.mathsprint.domain.model.Topic
+import com.ashitakalax.mathsprint.domain.practice.RandomQuestionSource
 import com.ashitakalax.mathsprint.domain.repository.FactResult
 import com.ashitakalax.mathsprint.domain.repository.LevelProgress
 import com.ashitakalax.mathsprint.domain.repository.SessionRecord
+import com.ashitakalax.mathsprint.domain.session.GameSessionEngine
+import com.ashitakalax.mathsprint.domain.session.SessionConfig
+import com.ashitakalax.mathsprint.domain.session.SessionSummary
+import com.ashitakalax.mathsprint.domain.usecase.CheckAchievementsUseCase
 import com.ashitakalax.mathsprint.domain.usecase.Clock
+import com.ashitakalax.mathsprint.domain.usecase.RecordSessionUseCase
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.test.runTest
 import org.junit.After
@@ -30,6 +39,7 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import java.time.LocalDate
+import kotlin.random.Random
 
 @RunWith(RobolectricTestRunner::class)
 class RoomRepositoriesTest {
@@ -108,6 +118,34 @@ class RoomRepositoriesTest {
         assertEquals(90, best.bestMoves)
         assertEquals(2, best.stars)
         assertNull(levels.get(id, "SLIDING", 13))
+    }
+
+    @Test
+    fun `a Play level pays its three-star bonus once`() = runTest {
+        val id = profiles.create("Ann", Avatar.PANDA, 3)
+        val record = RecordSessionUseCase(profiles, progress, levels, CheckAchievementsUseCase(progress, profiles, achievements, clock), clock)
+        val topics = listOf(Topic.ADDITION)
+        suspend fun perfectRun(): SessionSummary {
+            val config = SessionConfig(
+                GameMode.PLAY,
+                topics,
+                Difficulty.BEGINNER,
+                questionCount = 5,
+                level = 1,
+                threeStarBonusAvailable = record.threeStarBonusAvailable(id, topics, 1),
+            )
+            val engine = GameSessionEngine(config, RandomQuestionSource(MathProblemGenerator(Random(1)), topics, Difficulty.BEGINNER))
+            while (!engine.isFinished) {
+                engine.submit(engine.current.answer, 1_000)
+                engine.advance()
+            }
+            return engine.summary(10_000).also { assertEquals(it.diamondsTotal, record(id, it).diamonds) }
+        }
+        assertEquals(DiamondRules.THREE_STAR_LEVEL, perfectRun().bonusDiamonds)
+        assertFalse(record.threeStarBonusAvailable(id, topics, 1))
+        assertEquals(0, perfectRun().bonusDiamonds)
+        assertTrue(record.threeStarBonusAvailable(id, topics, 2))
+        assertTrue(record.threeStarBonusAvailable(id, listOf(Topic.SUBTRACTION), 1))
     }
 
     @Test

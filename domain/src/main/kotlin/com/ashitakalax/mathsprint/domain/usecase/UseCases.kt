@@ -6,6 +6,7 @@ import com.ashitakalax.mathsprint.domain.gamification.DiamondRules
 import com.ashitakalax.mathsprint.domain.gamification.Streak
 import com.ashitakalax.mathsprint.domain.model.Difficulty
 import com.ashitakalax.mathsprint.domain.model.GameMode
+import com.ashitakalax.mathsprint.domain.model.Topic
 import com.ashitakalax.mathsprint.domain.puzzle.PuzzleType
 import com.ashitakalax.mathsprint.domain.repository.AchievementRepository
 import com.ashitakalax.mathsprint.domain.repository.FactResult
@@ -36,6 +37,9 @@ data class RecordResult(val diamonds: Int, val streak: Streak?, val newBadges: L
 /** The Play map's level track for a topic list, such as `TOPIC_ADDITION`. */
 fun topicTrack(topicName: String): String = "TOPIC_$topicName"
 
+/** The topic a game is saved under: its one topic, or `MIXED`. */
+private fun sessionTopic(topics: List<Topic>): String = topics.singleOrNull()?.name ?: "MIXED"
+
 class CheckAchievementsUseCase @Inject constructor(
     private val progress: ProgressRepository,
     private val profiles: ProfileRepository,
@@ -60,11 +64,15 @@ class RecordSessionUseCase @Inject constructor(
     private val checkAchievements: CheckAchievementsUseCase,
     private val clock: Clock,
 ) {
+    /** Whether a Play level can still pay its three-star bonus: only the first run to earn three stars does. */
+    suspend fun threeStarBonusAvailable(profileId: Long, topics: List<Topic>, level: Int): Boolean =
+        (levels.get(profileId, topicTrack(sessionTopic(topics)), level)?.stars ?: 0) < 3
+
     suspend operator fun invoke(profileId: Long, summary: SessionSummary): RecordResult {
         val config = summary.config
         val now = clock.now()
         if (summary.total == 0) return RecordResult(0, null, emptyList())
-        val topic = config.topics.singleOrNull()?.name ?: "MIXED"
+        val topic = sessionTopic(config.topics)
         progress.saveSession(
             SessionRecord(
                 profileId = profileId,

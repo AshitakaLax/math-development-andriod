@@ -98,6 +98,9 @@ class WeakSpotSelector(initial: Collection<FactStat>, private val random: Random
 /** Where a session's questions come from. */
 fun interface QuestionSource {
     fun next(): Question
+
+    /** Told how each question went, so a source can adapt during the game. */
+    fun record(question: Question, correct: Boolean, responseMs: Long) {}
 }
 
 /** Questions from [topics] at random. */
@@ -126,6 +129,11 @@ class AdaptiveQuestionSource(
         val picked = selector.pick(pool, clock())
         generator.remember(picked.factKey)
         return picked
+    }
+
+    /** A missed fact weighs more at once, not only in the next session. */
+    override fun record(question: Question, correct: Boolean, responseMs: Long) {
+        selector.record(question.factKey, correct, responseMs, clock())
     }
 
     private val rng = Random(clock())

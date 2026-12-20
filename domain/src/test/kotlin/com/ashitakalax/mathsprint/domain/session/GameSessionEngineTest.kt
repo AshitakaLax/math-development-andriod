@@ -12,6 +12,7 @@ import com.ashitakalax.mathsprint.domain.model.Answer
 import com.ashitakalax.mathsprint.domain.model.Difficulty
 import com.ashitakalax.mathsprint.domain.model.GameMode
 import com.ashitakalax.mathsprint.domain.model.Topic
+import com.ashitakalax.mathsprint.domain.practice.AdaptiveQuestionSource
 import com.ashitakalax.mathsprint.domain.practice.FactStat
 import com.ashitakalax.mathsprint.domain.practice.RandomQuestionSource
 import com.ashitakalax.mathsprint.domain.practice.WeakSpotSelector
@@ -27,9 +28,22 @@ import kotlin.random.Random
 
 class GameSessionEngineTest {
 
-    private fun engine(mode: GameMode, count: Int? = 10, topic: Topic = Topic.MULTIPLICATION, daily: Boolean = false) =
+    private fun engine(
+        mode: GameMode,
+        count: Int? = 10,
+        topic: Topic = Topic.MULTIPLICATION,
+        daily: Boolean = false,
+        threeStars: Boolean = false,
+    ) =
         GameSessionEngine(
-            SessionConfig(mode, listOf(topic), Difficulty.ELEMENTARY, count, dailyBonusAvailable = daily),
+            SessionConfig(
+                mode,
+                listOf(topic),
+                Difficulty.ELEMENTARY,
+                count,
+                dailyBonusAvailable = daily,
+                threeStarBonusAvailable = threeStars,
+            ),
             RandomQuestionSource(MathProblemGenerator(Random(1)), listOf(topic), Difficulty.ELEMENTARY),
         )
 
@@ -80,7 +94,7 @@ class GameSessionEngineTest {
 
     @Test
     fun `the session ends after its questions, and the summary scores it`() {
-        val e = engine(GameMode.PLAY)
+        val e = engine(GameMode.PLAY, threeStars = true)
         repeat(9) { e.answer(right = true) }
         assertFalse(e.isFinished)
         e.answer(right = false)
@@ -92,6 +106,29 @@ class GameSessionEngineTest {
         assertEquals(3, summary.stars)
         assertEquals(DiamondRules.THREE_STAR_LEVEL, summary.bonusDiamonds)
         assertEquals(10, summary.review.size)
+    }
+
+    @Test
+    fun `a level pays its three-star bonus only until it has three stars`() {
+        val replay = engine(GameMode.PLAY, threeStars = false)
+        repeat(10) { replay.answer(right = true) }
+        val summary = replay.summary(1)
+        assertEquals(3, summary.stars)
+        assertEquals(0, summary.bonusDiamonds)
+        assertEquals(summary.diamondsFromAnswers, summary.diamondsTotal)
+    }
+
+    @Test
+    fun `practice weighs a missed fact up during the same game`() {
+        val topics = listOf(Topic.MULTIPLICATION)
+        val selector = WeakSpotSelector(emptyList(), Random(1))
+        val source = AdaptiveQuestionSource(MathProblemGenerator(Random(1)), topics, Difficulty.ELEMENTARY, selector, clock = { 0L })
+        val e = GameSessionEngine(SessionConfig(GameMode.PRACTICE, topics, Difficulty.ELEMENTARY, null), source)
+        val missed = e.current.factKey
+        val before = selector.weight(missed, 0)
+        e.answer(right = false)
+        assertEquals(1, selector.stat(missed).attempts)
+        assertTrue(selector.weight(missed, 0) > before)
     }
 
     @Test

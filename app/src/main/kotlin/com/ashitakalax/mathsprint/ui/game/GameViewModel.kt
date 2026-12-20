@@ -194,6 +194,8 @@ class GameViewModel @Inject constructor(
             level = route.level.takeIf { it > 0 },
             acceptEquivalentFractions = s.acceptEquivalentFractions,
             dailyBonusAvailable = mode == GameMode.DAILY && profileId >= 0 && daily.bonusAvailable(profileId),
+            threeStarBonusAvailable = mode == GameMode.PLAY && route.level > 0 &&
+                recordSession.threeStarBonusAvailable(profileId, topics, route.level),
         )
         engine = GameSessionEngine(config, source)
         val profile = profiles.get(profileId)
@@ -352,13 +354,13 @@ class GameViewModel @Inject constructor(
 
     private fun showOutcome(verdict: Verdict, timedOut: Boolean, streakBonus: Int) {
         val q = engine.current
-        _events.tryEmit(if (verdict == Verdict.CORRECT) GameEvent.Correct else GameEvent.Wrong)
-        if (streakBonus > 0) _events.tryEmit(GameEvent.Bonus(streakBonus))
         if (!engine.config.immediateFeedback) {
-            // A test shows nothing until the end.
+            // A test shows nothing until the end, and plays no sound or buzz that would give it away.
             next()
             return
         }
+        _events.tryEmit(if (verdict == Verdict.CORRECT) GameEvent.Correct else GameEvent.Wrong)
+        if (streakBonus > 0) _events.tryEmit(GameEvent.Bonus(streakBonus))
         _state.update {
             it.copy(
                 feedback = AnswerFeedback(verdict, timedOut, q.answer, q.explanation, engine.streak, streakBonus),

@@ -29,6 +29,8 @@ data class SessionConfig(
     val freeHints: Int = 3,
     /** For the daily challenge: whether today's bonus is still to be won. */
     val dailyBonusAvailable: Boolean = false,
+    /** For Play: whether the level has yet to earn three stars, which pays a bonus once. */
+    val threeStarBonusAvailable: Boolean = false,
 ) {
     val hintsAllowed: Boolean get() = mode != GameMode.TEST
     val immediateFeedback: Boolean get() = mode != GameMode.TEST
@@ -96,8 +98,6 @@ data class SessionSummary(
 class GameSessionEngine(
     val config: SessionConfig,
     private val source: QuestionSource,
-    /** Told about every marked fact, for mastery tracking: key, correct, response time. */
-    private val onFactResult: (Question, Boolean, Long) -> Unit = { _, _, _ -> },
 ) {
     var current: Question = source.next()
         private set
@@ -173,7 +173,7 @@ class GameSessionEngine(
 
     private fun record(entry: AnsweredQuestion): SubmitOutcome {
         answered += entry
-        onFactResult(entry.question, entry.isCorrect, entry.responseMs)
+        source.record(entry.question, entry.isCorrect, entry.responseMs)
         var awarded = 0
         var bonus = 0
         if (entry.isCorrect) {
@@ -196,7 +196,7 @@ class GameSessionEngine(
         val accuracy = if (total == 0) 0.0 else correct.toDouble() / total
         val stars = if (config.mode == GameMode.PLAY || config.mode == GameMode.DAILY) DiamondRules.stars(accuracy) else 0
         val bonus = when {
-            config.mode == GameMode.PLAY && stars == 3 -> DiamondRules.THREE_STAR_LEVEL
+            config.mode == GameMode.PLAY && config.threeStarBonusAvailable && stars == 3 -> DiamondRules.THREE_STAR_LEVEL
             config.mode == GameMode.DAILY && config.dailyBonusAvailable && total > 0 && isFinished -> DiamondRules.DAILY_CHALLENGE
             else -> 0
         }
