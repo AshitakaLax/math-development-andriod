@@ -1,0 +1,55 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - uses: gradle/actions/setup-gradle@v6
+
+      # The domain's rules, the app's Robolectric tests (the screenshot tour included), Android
+      # lint and a debug build. The runner's Android SDK downloads platform 37 on first use.
+      - name: Test, lint and build
+        run: ./gradlew --no-daemon :domain:test :app:testDebugUnitTest :app:lintDebug :app:assembleDebug
+
+      - name: Upload the screenshot tour
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: screenshots
+          path: app/build/screenshots/
+          if-no-files-found: ignore
+
+      - name: Upload test and lint reports
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: reports
+          path: |
+            domain/build/reports/
+            app/build/reports/
+
+      - name: Upload the debug APK
+        uses: actions/upload-artifact@v7
+        with:
+          name: mathsprint-debug
+          path: app/build/outputs/apk/debug/*.apk

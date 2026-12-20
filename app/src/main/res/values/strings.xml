@@ -1,0 +1,347 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">MathSprint</string>
+
+    <!-- Common -->
+    <string name="back">Back</string>
+    <string name="close">Close</string>
+    <string name="cancel">Cancel</string>
+    <string name="save">Save</string>
+    <string name="delete">Delete</string>
+    <string name="edit">Edit</string>
+    <string name="next">Next</string>
+    <string name="start">Start</string>
+    <string name="got_it">Got it!</string>
+    <string name="check">Check</string>
+    <string name="hint">Hint</string>
+    <string name="undo">Undo</string>
+    <string name="erase">Erase</string>
+    <string name="locked">Locked</string>
+    <string name="speak">Read aloud</string>
+    <plurals name="diamonds_count">
+        <item quantity="one">%1$d diamond</item>
+        <item quantity="other">%1$d diamonds</item>
+    </plurals>
+    <string name="level_number">Level %1$d</string>
+    <string name="question_of">Question %1$d of %2$d</string>
+    <string name="question_number">Question %1$d</string>
+    <string name="stars_label">%1$d of 3 stars</string>
+    <string name="percent">%1$d%%</string>
+    <string name="seconds_short">%1$ds</string>
+    <string name="time_mm_ss">%1$d:%2$02d</string>
+    <string name="moves_count">Moves: %1$d</string>
+    <string name="mistakes_count">Mistakes: %1$d</string>
+    <string name="hints_used_count">Hints: %1$d</string>
+    <plurals name="day_streak">
+        <item quantity="one">%d day streak</item>
+        <item quantity="other">%d day streak</item>
+    </plurals>
+
+    <!-- Profiles -->
+    <string name="who_is_playing">Who\'s playing?</string>
+    <string name="add_player">Add a player</string>
+    <string name="new_player">New player</string>
+    <string name="edit_player">Edit player</string>
+    <string name="player_name">Name or nickname</string>
+    <string name="player_name_help">Just a first name or a nickname. Nothing leaves this device.</string>
+    <string name="pick_animal">Pick your animal</string>
+    <string name="grade_level">Grade</string>
+    <string name="grade_k">K</string>
+    <string name="grade_adult">Teen / adult</string>
+    <string name="delete_player_title">Delete %1$s?</string>
+    <string name="delete_player_body">All of this player\'s stars, diamonds and progress will be gone for good.</string>
+    <string name="switch_player">Switch player</string>
+    <string name="welcome_title">Welcome to MathSprint!</string>
+    <string name="welcome_body">Make a player to get started. No sign-up, no ads, just math.</string>
+
+    <!-- Home -->
+    <string name="hello_name">Hi, %1$s!</string>
+    <string name="daily_challenge">Daily Challenge</string>
+    <string name="daily_challenge_ready">10 mixed questions. Win %1$d bonus diamonds!</string>
+    <string name="daily_challenge_done">Done for today. Come back tomorrow!</string>
+    <string name="mode_learn">Learn</string>
+    <string name="mode_learn_desc">Lessons, pictures and flashcards</string>
+    <string name="mode_play">Play</string>
+    <string name="mode_play_desc">Levels, stars and diamonds</string>
+    <string name="mode_practice">Practice</string>
+    <string name="mode_practice_desc">Endless, and it learns your weak spots</string>
+    <string name="mode_quiz">Quiz</string>
+    <string name="mode_quiz_desc">Multiple choice with a score card</string>
+    <string name="mode_test">Test</string>
+    <string name="mode_test_desc">Build your own test, no hints</string>
+    <string name="mode_duel">Duel</string>
+    <string name="mode_duel_desc">Two players, one device</string>
+    <string name="mode_puzzles">Brain Puzzles</string>
+    <string name="mode_puzzles_desc">11 math games</string>
+    <string name="mode_tables">Tables</string>
+    <string name="mode_tables_desc">Times and division tables</string>
+    <string name="mode_solver">Homework Helper</string>
+    <string name="mode_solver_desc">Step-by-step solutions</string>
+    <string name="mode_online">Online Match</string>
+    <string name="mode_online_desc">Preview: race Robo</string>
+    <string name="nav_progress">Progress</string>
+    <string name="nav_badges">Badges</string>
+    <string name="nav_shop">Shop</string>
+    <string name="nav_settings">Settings</string>
+
+    <!-- Topics and difficulty -->
+    <string name="pick_topic">Pick a topic</string>
+    <string name="pick_topics">Pick topics</string>
+    <string name="difficulty">Level of challenge</string>
+    <string name="difficulty_beginner">Beginner</string>
+    <string name="difficulty_elementary">Elementary</string>
+    <string name="difficulty_intermediate">Intermediate</string>
+    <string name="difficulty_advanced">Advanced</string>
+    <string name="difficulty_beginner_desc">K–1: small numbers, pictures</string>
+    <string name="difficulty_elementary_desc">Grades 2–3: facts to 10 × 10</string>
+    <string name="difficulty_intermediate_desc">Grades 4–5: bigger numbers</string>
+    <string name="difficulty_advanced_desc">Grade 6 and up</string>
+    <string name="mastery_percent">%1$d%% mastered</string>
+
+    <!-- Play map -->
+    <string name="play_map_title">%1$s levels</string>
+    <string name="tier_name">%1$s · levels %2$d–%3$d</string>
+
+    <!-- Game -->
+    <string name="practice_setup">Practice %1$s</string>
+    <string name="quiz_setup">Quiz: %1$s</string>
+    <string name="question_count">How many questions?</string>
+    <string name="focus_table">Focus on one table</string>
+    <string name="focus_none">Any</string>
+    <string name="study_in_order">In order</string>
+    <string name="study_shuffled">Shuffled</string>
+    <string name="your_answer">Your answer</string>
+    <string name="submit">Check</string>
+    <string name="end_practice">End practice</string>
+    <string name="end_practice_title">End practice?</string>
+    <string name="end_practice_body">Your answers are saved, and you\'ll see how you did.</string>
+    <string name="correct_title">Correct!</string>
+    <string name="wrong_title">Not quite</string>
+    <string name="time_up_title">Time\'s up!</string>
+    <string name="the_answer_label">The answer is</string>
+    <string name="simplify_your_answer">Simplify your answer!</string>
+    <string name="simplify_your_answer_body">%1$s is right, but it can be written with smaller numbers.</string>
+    <string name="keep_typing">Take your time and finish your answer.</string>
+    <string name="streak_bonus">%1$d in a row! +%2$d</string>
+    <string name="fifty_fifty">50 / 50</string>
+    <string name="extra_hints_left">Bought hints: %1$d</string>
+    <string name="no_hints_left">No hints left. Get more in the Shop.</string>
+    <string name="show_picture">Show picture</string>
+    <string name="hide_picture">Hide picture</string>
+    <string name="true_label">True</string>
+    <string name="false_label">False</string>
+    <string name="is_this_true">Is this true?</string>
+    <string name="drag_tile_here">Drag the right number into the box</string>
+    <string name="left_group">Left group</string>
+    <string name="right_group">Right group</string>
+    <string name="keypad_fraction">Fraction</string>
+    <string name="keypad_remainder">R</string>
+    <string name="keypad_minus">Negative</string>
+    <string name="keypad_delete">Delete</string>
+    <string name="keypad_next_box">Next box</string>
+    <string name="box_whole">whole</string>
+    <string name="box_top">top</string>
+    <string name="box_bottom">bottom</string>
+    <string name="box_remainder">remainder</string>
+    <string name="quit_game_title">Leave this game?</string>
+    <string name="quit_game_body">Your answers so far won\'t be saved.</string>
+    <string name="leave">Leave</string>
+    <string name="stay">Keep playing</string>
+
+    <!-- Results -->
+    <string name="results_great">Great work!</string>
+    <string name="results_good">Good job!</string>
+    <string name="results_keep_going">Keep practicing!</string>
+    <string name="results_score">%1$d out of %2$d</string>
+    <string name="results_time">Time: %1$s</string>
+    <string name="results_best_streak">Best streak: %1$d</string>
+    <plurals name="results_diamonds">
+        <item quantity="one">+%1$d diamond</item>
+        <item quantity="other">+%1$d diamonds</item>
+    </plurals>
+    <string name="results_bonus">Bonus +%1$d</string>
+    <string name="results_new_badge">New badge: %1$s</string>
+    <string name="results_review">Review your answers</string>
+    <string name="results_you_said">You said %1$s</string>
+    <string name="results_no_answer">No answer</string>
+    <string name="results_by_topic">By topic</string>
+    <string name="results_next_step">Next step</string>
+    <string name="play_again">Play again</string>
+    <string name="next_level">Next level</string>
+    <string name="back_to_map">Back to map</string>
+    <string name="home">Home</string>
+    <string name="level_not_passed">Get at least half right to pass the level.</string>
+
+    <!-- Test builder -->
+    <string name="test_builder_title">Build a test</string>
+    <string name="test_time_limit">Time limit</string>
+    <string name="test_no_limit">None</string>
+    <string name="test_minutes">%1$d min</string>
+    <string name="test_rules">No hints and no answers until the end.</string>
+    <string name="test_start">Start test</string>
+    <string name="test_history">Past tests</string>
+    <string name="test_time_left">Time left %1$s</string>
+    <string name="choose_at_least_one_topic">Choose at least one topic.</string>
+
+    <!-- Learn -->
+    <string name="learn_title">Learn %1$s</string>
+    <string name="lessons">Lessons</string>
+    <string name="flashcards">Flashcards</string>
+    <string name="tap_to_flip">Tap the card to flip it</string>
+    <string name="card_of">Card %1$d of %2$d</string>
+    <string name="previous">Previous</string>
+    <string name="practice_this">Practice this</string>
+    <string name="example">Example</string>
+
+    <!-- Tables -->
+    <string name="tables_title">Tables Explorer</string>
+    <string name="tables_multiply">Times</string>
+    <string name="tables_divide">Division</string>
+    <string name="tables_size_12">Up to 12</string>
+    <string name="tables_size_20">Up to 20</string>
+    <string name="tables_tap_cell">Tap a square to see the fact.</string>
+    <string name="tables_study">Study the %1$ss</string>
+    <string name="tables_pick_divisor">Divide by</string>
+
+    <!-- Duel -->
+    <string name="duel_title">Duel</string>
+    <string name="duel_player_one">Player 1</string>
+    <string name="duel_player_two">Player 2</string>
+    <string name="duel_goal">How to win</string>
+    <string name="duel_first_to">First to %1$d</string>
+    <string name="duel_sprint">%1$d-second sprint</string>
+    <string name="duel_handicap">Handicap: a level for each player</string>
+    <string name="duel_layout">Seating</string>
+    <string name="duel_face_to_face">Face to face</string>
+    <string name="duel_side_by_side">Side by side</string>
+    <string name="duel_go">GO!</string>
+    <string name="duel_wins">%1$s wins!</string>
+    <string name="duel_draw">It\'s a draw!</string>
+    <string name="duel_rematch">Rematch</string>
+    <string name="duel_wait">Wait…</string>
+
+    <!-- Online -->
+    <string name="online_title">Online Match</string>
+    <string name="online_preview_note">Preview: this match runs on your device against Robo. No data leaves the device.</string>
+    <string name="online_create">Create a room</string>
+    <string name="online_join">Join with a code</string>
+    <string name="online_join_button">Join</string>
+    <string name="online_quick">Quick match</string>
+    <string name="online_room_code">Room code: %1$s</string>
+    <string name="online_code_hint">Code like M4TH-9X</string>
+    <string name="online_code_invalid">That code doesn\'t look right.</string>
+    <string name="online_code_not_found">No room with that code.</string>
+    <string name="online_opponent">Opponent: %1$s</string>
+    <string name="online_waiting">%1$s lost connection. Waiting…</string>
+    <string name="online_forfeit">%1$s left the match. You win!</string>
+    <string name="online_you">You</string>
+    <string name="online_drop_robo">Make Robo drop out</string>
+
+    <!-- Puzzles -->
+    <string name="puzzles_title">Brain Puzzles</string>
+    <string name="puzzle_levels">%1$s levels</string>
+    <string name="puzzle_solved">Solved!</string>
+    <string name="puzzle_round_of">Round %1$d of %2$d</string>
+    <string name="puzzle_notes">Notes</string>
+    <string name="puzzle_show_way">Show a way</string>
+    <string name="puzzle_one_way">One way: %1$s</string>
+    <string name="puzzle_clear">Clear</string>
+    <string name="puzzle_target">Make %1$d</string>
+    <string name="puzzle_target_wrong">That makes %1$s, not %2$d.</string>
+    <string name="puzzle_target_unknown">Use only the numbers on the tiles.</string>
+    <string name="puzzle_target_reused">Each tile can be used only once.</string>
+    <string name="puzzle_target_invalid">That isn\'t a complete calculation yet.</string>
+    <string name="puzzle_rule_was">The rule: %1$s</string>
+    <string name="puzzle_pyramid_help">Each brick is the sum of the two bricks under it. Tap an empty brick.</string>
+    <string name="puzzle_grid_help">Fill the empty boxes so every row and column works.</string>
+    <string name="puzzle_balance_help">What number makes both sides equal?</string>
+    <string name="puzzle_operator_help">Tap the boxes to choose +, −, × or ÷.</string>
+    <string name="puzzle_bubbles_left">%1$d to go</string>
+    <string name="puzzle_correct_answer">It was %1$s</string>
+    <string name="puzzle_all_found">All found!</string>
+    <string name="puzzle_wrong_entries">Some answers aren\'t right yet.</string>
+
+    <!-- Solver -->
+    <string name="solver_title">Homework Helper</string>
+    <string name="solver_hint">Type a problem, like 2x + 5 = 13</string>
+    <string name="solver_solve">Solve</string>
+    <string name="solver_answer">Answer</string>
+    <string name="solver_steps">Steps</string>
+    <string name="solver_approximate">This answer is rounded to 4 decimal places.</string>
+    <string name="solver_try">Try one:</string>
+    <string name="solver_clear">Clear</string>
+    <string name="solver_show_all">Show all steps</string>
+    <string name="solver_hide_all">Hide all steps</string>
+
+    <!-- Progress -->
+    <string name="progress_title">My Progress</string>
+    <string name="progress_solved">Problems solved</string>
+    <string name="progress_streak">Best streak</string>
+    <string name="progress_stars">Stars</string>
+    <string name="progress_accuracy">Accuracy by topic</string>
+    <string name="progress_activity">Last 14 days</string>
+    <string name="progress_heatmap">Times tables mastery</string>
+    <string name="progress_heatmap_help">Darker squares are facts you know well.</string>
+    <string name="progress_recent">Recent games</string>
+    <string name="progress_empty">Play a game and your progress shows up here.</string>
+    <string name="progress_mastery_legend_new">New</string>
+    <string name="progress_mastery_legend_mastered">Mastered</string>
+    <string name="progress_mastery_cell">%1$d × %2$d: mastery %3$d of 5</string>
+    <plurals name="progress_day">
+        <item quantity="one">%1$s: %2$d right answer</item>
+        <item quantity="other">%1$s: %2$d right answers</item>
+    </plurals>
+    <string name="progress_tap_bar">Tap a bar to see the day.</string>
+    <string name="progress_untried">Not tried yet</string>
+
+    <!-- Badges -->
+    <string name="badges_title">Badges</string>
+    <string name="badges_count">%1$d of %2$d earned</string>
+    <string name="badge_earned_on">Earned %1$s</string>
+    <string name="badge_locked">Not earned yet</string>
+
+    <!-- Shop -->
+    <string name="shop_title">Shop</string>
+    <string name="shop_note">Everything here is just for fun. All the math is free to play.</string>
+    <string name="shop_themes">Themes</string>
+    <string name="shop_avatars">Animals</string>
+    <string name="shop_hints">Extra hints</string>
+    <string name="shop_hint_pack">%1$d hints</string>
+    <string name="shop_buy">%1$d 💎</string>
+    <string name="shop_use">Use</string>
+    <string name="shop_in_use">In use</string>
+    <string name="shop_not_enough">Not enough diamonds yet. Keep playing!</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Settings</string>
+    <string name="settings_timer">Timer</string>
+    <string name="timer_relaxed">Relaxed</string>
+    <string name="timer_normal">Normal</string>
+    <string name="timer_speed">Speed</string>
+    <string name="timer_relaxed_desc">No timer</string>
+    <string name="timer_normal_desc">20 seconds a question</string>
+    <string name="timer_speed_desc">8 seconds a question</string>
+    <string name="settings_sound">Sound effects</string>
+    <string name="settings_haptics">Vibration</string>
+    <string name="settings_tts">Read questions aloud</string>
+    <string name="settings_high_contrast">High contrast</string>
+    <string name="settings_text_size">Text size</string>
+    <string name="text_size_normal">Normal</string>
+    <string name="text_size_large">Large</string>
+    <string name="text_size_extra_large">Extra large</string>
+    <string name="settings_math">Math options</string>
+    <string name="settings_negatives">Negative numbers in Advanced subtraction</string>
+    <string name="settings_remainders">Remainders in Advanced division</string>
+    <string name="settings_equivalent">Accept equal fractions that aren\'t simplified</string>
+    <string name="settings_large_tables">Times tables up to 20</string>
+    <string name="settings_players">Players</string>
+    <string name="settings_about">About</string>
+    <string name="settings_about_body">MathSprint has no ads, no in-app purchases and no tracking. It works offline, and everything stays on this device.</string>
+    <string name="settings_version">Version %1$s</string>
+
+    <!-- Accessibility -->
+    <string name="cd_blank">Blank to fill in</string>
+    <string name="cd_tile">Tile %1$s</string>
+    <string name="cd_cell">Row %1$d, column %2$d: %3$s</string>
+    <string name="cd_empty">empty</string>
+</resources>
