@@ -10,3 +10,7 @@ build/
 .cxx
 *.apk
 *.aab
+# Signing keys stay out of the repository.
+*.jks
+*.jks.b64
+*.keystore

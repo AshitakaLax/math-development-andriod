@@ -17,10 +17,25 @@ android {
         applicationId = "com.ashitakalax.mathsprint"
         minSdk = 24
         targetSdk = 37
-        versionCode = 1
-        versionName = "0.1.0"
+        // A published release passes its tag's version in (see .github/workflows/ci.yml).
+        versionCode = providers.gradleProperty("versionCode").orNull?.toInt() ?: 1
+        versionName = providers.gradleProperty("versionName").orNull ?: "0.1.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables { useSupportLibrary = true }
+    }
+
+    // A release build is signed only when it is given a keystore, as CI does for a published
+    // release. Without one, the release APK is left unsigned.
+    val releaseKeystore = providers.environmentVariable("MATHSPRINT_KEYSTORE").orNull
+    signingConfigs {
+        if (releaseKeystore != null) {
+            create("release") {
+                storeFile = file(releaseKeystore)
+                storePassword = providers.environmentVariable("MATHSPRINT_KEYSTORE_PASSWORD").orNull
+                keyAlias = providers.environmentVariable("MATHSPRINT_KEY_ALIAS").orNull
+                keyPassword = providers.environmentVariable("MATHSPRINT_KEY_PASSWORD").orNull
+            }
+        }
     }
 
     buildTypes {
@@ -28,6 +43,7 @@ android {
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
+            if (releaseKeystore != null) signingConfig = signingConfigs.getByName("release")
         }
     }
 

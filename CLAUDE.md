@@ -22,7 +22,10 @@ python3 tools/make_sounds.py           # regenerates res/raw/sfx_*.wav
 ```
 
 JDK 21 and Android platform 37 are needed. CI (`.github/workflows/ci.yml`) runs the tests, lint and
-a debug build, and uploads the screenshots and the APK.
+a debug build, and uploads the screenshots and the APK. For a published release, its `publish` job
+also builds a signed release APK from the tag and attaches it to the release. The build reads the
+version from `-PversionName` and `-PversionCode`, and signs a release build only when the
+`MATHSPRINT_KEYSTORE` environment variable and its three companions are set (README.md, "Releases").
 
 ## Where things are
 

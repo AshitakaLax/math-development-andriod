@@ -63,6 +63,42 @@ The app supports Android 7.0 (API 24) and up and targets API 37.
 and opens every screen on a phone and a tablet. It saves a picture of each screen in
 `app/build/screenshots`, which CI uploads with every run.
 
+### Releases
+
+Publishing a release on GitHub attaches a signed APK to it, `mathsprint-1.2.3.apk`, with its
+SHA-256 checksum. CI builds it from the release's tag once the tests pass there. The tag must be a
+version such as `v1.2.3` and point at a commit that has this workflow. The app's version comes from
+the tag: `v1.2.3` is version 1.2.3 with version code 1002003, so each release installs over the one
+before it.
+
+Releases are signed with your own key, kept in four repository secrets. Make the key once:
+
+```console
+keytool -genkeypair -v -keystore mathsprint-release.jks -alias mathsprint -keyalg RSA -keysize 4096 -validity 10000
+base64 -w0 mathsprint-release.jks > mathsprint-release.jks.b64    # macOS: base64 -i mathsprint-release.jks -o mathsprint-release.jks.b64
+```
+
+On Windows, this PowerShell line does the second step and copies the result to the clipboard:
+`[Convert]::ToBase64String([IO.File]::ReadAllBytes("mathsprint-release.jks")) | Set-Clipboard`.
+
+Then add these under the repository's **Settings → Secrets and variables → Actions**:
+
+| Secret | Value |
+| --- | --- |
+| `MATHSPRINT_KEYSTORE_BASE64` | the contents of `mathsprint-release.jks.b64` (or the clipboard) |
+| `MATHSPRINT_KEYSTORE_PASSWORD` | the password you gave `keytool` |
+| `MATHSPRINT_KEY_ALIAS` | `mathsprint` |
+| `MATHSPRINT_KEY_PASSWORD` | the same password: `keytool` uses one for the keystore and the key |
+
+Keep the keystore and its password safe, outside the repository. Android installs an update only
+when it is signed with the same key. If the key is lost, players have to uninstall the app, and
+lose their progress, to install the next release. A release published before the secrets are set
+gets no APK: its publish job fails and says which secrets are missing. Add them and re-run the job.
+
+To sign a release build yourself, set `MATHSPRINT_KEYSTORE` to the keystore's path, set the other
+three variables as above, and run `./gradlew :app:assembleRelease`. Without them, the release APK is
+left unsigned.
+
 ## How it's built
 
 - **`domain/`** is plain Kotlin with no Android code: question generators, answer checking, the
