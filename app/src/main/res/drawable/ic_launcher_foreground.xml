@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A lightning bolt for the sprint, with a plus and a times sign. Kept inside the 66dp safe zone. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:fillColor="#FFC21A"
+        android:pathData="M59,27 L38,57 L51,57 L47,81 L71,47 L57,47 L62,27 Z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M33,33 h4 v-5 h4 v5 h5 v4 h-5 v5 h-4 v-5 h-4 z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M67.2,66.4 L69.9,63.6 L73.4,67.2 L76.9,63.6 L79.7,66.4 L76.1,69.9 L79.7,73.4 L76.9,76.2 L73.4,72.7 L69.9,76.2 L67.2,73.4 L70.7,69.9 Z" />
+</vector>

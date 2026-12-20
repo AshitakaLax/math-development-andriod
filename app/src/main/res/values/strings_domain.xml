@@ -1,0 +1,355 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Text the domain layer produces: hints, explanations, solver steps, puzzle rules.
+     Each name is tk_ and a TextKey in lower case. Arguments are always strings (%1$s). -->
+<resources>
+    <string name="tk_answer_all_numbers">Every number works: both sides are always equal.</string>
+    <string name="tk_answer_false">False: the two sides are not equal.</string>
+    <string name="tk_answer_no_solution">No number works: the two sides can never be equal.</string>
+    <string name="tk_answer_plain">%1$s</string>
+    <string name="tk_answer_remainder">%1$s (Remainder %2$s)</string>
+    <string name="tk_answer_true">True: both sides are equal.</string>
+    <string name="tk_answer_x_equals">x = %1$s</string>
+    <string name="tk_badge_daily_devotee">Daily Devotee</string>
+    <string name="tk_badge_daily_devotee_desc">Complete 7 daily challenges.</string>
+    <string name="tk_badge_diamond_collector">Diamond Collector</string>
+    <string name="tk_badge_diamond_collector_desc">Earn 500 diamonds.</string>
+    <string name="tk_badge_duel_champion">Duel Champion</string>
+    <string name="tk_badge_duel_champion_desc">Win 10 local duels.</string>
+    <string name="tk_badge_first_steps">First Steps</string>
+    <string name="tk_badge_first_steps_desc">Solve 10 problems.</string>
+    <string name="tk_badge_fraction_fan">Fraction Fan</string>
+    <string name="tk_badge_fraction_fan_desc">Answer 50 fraction questions correctly.</string>
+    <string name="tk_badge_hundred_club">Hundred Club</string>
+    <string name="tk_badge_hundred_club_desc">Solve 100 problems.</string>
+    <string name="tk_badge_math_marathon">Math Marathon</string>
+    <string name="tk_badge_math_marathon_desc">Solve 1,000 problems.</string>
+    <string name="tk_badge_perfect_quiz">Perfect Quiz</string>
+    <string name="tk_badge_perfect_quiz_desc">Get every answer right in a quiz of 10 or more questions.</string>
+    <string name="tk_badge_puzzle_explorer">Puzzle Explorer</string>
+    <string name="tk_badge_puzzle_explorer_desc">Solve a level of all 11 brain puzzles.</string>
+    <string name="tk_badge_puzzle_wizard">Puzzle Wizard</string>
+    <string name="tk_badge_puzzle_wizard_desc">Solve 5 Sudoku boards.</string>
+    <string name="tk_badge_slide_master">Slide Master</string>
+    <string name="tk_badge_slide_master_desc">Solve a 4×4 sliding tile puzzle.</string>
+    <string name="tk_badge_star_collector">Star Collector</string>
+    <string name="tk_badge_star_collector_desc">Earn 30 stars on the level maps.</string>
+    <string name="tk_badge_streak_3">On Fire</string>
+    <string name="tk_badge_streak_30">Monthly Star</string>
+    <string name="tk_badge_streak_30_desc">Practice 30 days in a row.</string>
+    <string name="tk_badge_streak_3_desc">Practice 3 days in a row.</string>
+    <string name="tk_badge_streak_7">7-Day Streak</string>
+    <string name="tk_badge_streak_7_desc">Practice 7 days in a row.</string>
+    <string name="tk_badge_test_ace">Test Ace</string>
+    <string name="tk_badge_test_ace_desc">Get 9 out of 10 or better on a test of 20 or more questions.</string>
+    <string name="tk_badge_times_table_master">Times Table Master</string>
+    <string name="tk_badge_times_table_master_desc">Get every answer right in a Multiply quiz or test of 20 or more at the Intermediate tier (tables up to 12).</string>
+    <string name="tk_bubble_even">Pop all the even numbers!</string>
+    <string name="tk_bubble_factors">Pop all the factors of %1$s!</string>
+    <string name="tk_bubble_greater">Pop the numbers greater than %1$s!</string>
+    <string name="tk_bubble_multiples">Pop all multiples of %1$s!</string>
+    <string name="tk_bubble_odd">Pop all the odd numbers!</string>
+    <string name="tk_bubble_pairs">Pop pairs that add to %1$s!</string>
+    <string name="tk_bubble_primes">Pop all the prime numbers!</string>
+    <string name="tk_col_hundreds">hundreds</string>
+    <string name="tk_col_hundred_thousands">hundred thousands</string>
+    <string name="tk_col_millions">millions</string>
+    <string name="tk_col_nth">place %1$s</string>
+    <string name="tk_col_ones">ones</string>
+    <string name="tk_col_tens">tens</string>
+    <string name="tk_col_ten_thousands">ten thousands</string>
+    <string name="tk_col_thousands">thousands</string>
+    <string name="tk_explain_compare">%1$s is more than %2$s.</string>
+    <string name="tk_explain_count">There are %1$s %2$s.</string>
+    <string name="tk_explain_division">%1$s × %2$s = %3$s, so %3$s ÷ %1$s = %2$s.</string>
+    <string name="tk_explain_equation">%1$s</string>
+    <string name="tk_explain_fraction_picture">%1$s of the %2$s equal parts are shaded.</string>
+    <string name="tk_explain_fraction_simplify">Divide the top and bottom of %1$s by %2$s to get %3$s.</string>
+    <string name="tk_explain_remainder">%1$s × %2$s = %3$s, and %4$s − %3$s = %5$s left over.</string>
+    <string name="tk_explain_root">√%1$s = %2$s, because %2$s × %2$s = %1$s.</string>
+    <string name="tk_explain_sequence">The full list is %1$s.</string>
+    <string name="tk_hint_add_columns">Add one column at a time, starting with the ones. Carry when a column makes 10 or more.</string>
+    <string name="tk_hint_add_double">It\'s a double! %1$s + %1$s is twice %1$s.</string>
+    <string name="tk_hint_add_tens_ones">Add the tens: %1$s + %2$s = %3$s. Add the ones: %4$s + %5$s = %6$s. Then put them together.</string>
+    <string name="tk_hint_add_three">Add two numbers first: %1$s + %2$s = %3$s. Then add %4$s.</string>
+    <string name="tk_hint_add_zero">Adding 0 doesn\'t change a number.</string>
+    <string name="tk_hint_compare">Count each group. The bigger number means more.</string>
+    <string name="tk_hint_count_back">Start at %1$s and count back %2$s.</string>
+    <string name="tk_hint_count_each">Touch each one as you count: 1, 2, 3…</string>
+    <string name="tk_hint_count_on">Start at %1$s and count on %2$s more.</string>
+    <string name="tk_hint_count_up">Count up from %1$s to %2$s. How many steps is that?</string>
+    <string name="tk_hint_cube">%1$s³ means %1$s × %1$s × %1$s.</string>
+    <string name="tk_hint_decimal_line_up">Line up the decimal points, then add as usual.</string>
+    <string name="tk_hint_decimal_line_up_zeros">Line up the decimal points. Add zeros so both numbers have the same number of decimal places.</string>
+    <string name="tk_hint_div_ask">Ask yourself: %1$s × ? = %2$s.</string>
+    <string name="tk_hint_div_long">Divide one digit at a time, from the left, like long division.</string>
+    <string name="tk_hint_div_remainder">Find the biggest number in the %1$s times table that fits into %2$s. What is left over is the remainder.</string>
+    <string name="tk_hint_fraction_common">First find a number that both %1$s and %2$s divide into evenly (like %3$s).</string>
+    <string name="tk_hint_fraction_divide">Flip the second fraction upside down, then multiply.</string>
+    <string name="tk_hint_fraction_equivalent_bottom">%1$s × %2$s = %3$s on top, so multiply the bottom by %2$s too.</string>
+    <string name="tk_hint_fraction_equivalent_top">%1$s × %2$s = %3$s on the bottom, so multiply the top by %2$s too.</string>
+    <string name="tk_hint_fraction_like_add">The bottom numbers match, so add the top numbers and keep the bottom.</string>
+    <string name="tk_hint_fraction_like_subtract">The bottom numbers match, so subtract the top numbers and keep the bottom.</string>
+    <string name="tk_hint_fraction_multiply">Multiply the top numbers together and the bottom numbers together. Then simplify.</string>
+    <string name="tk_hint_fraction_of_whole">Split %2$s into %1$s equal parts. Then take as many parts as the top number says.</string>
+    <string name="tk_hint_fraction_picture">Count the shaded parts for the top number, and all the parts for the bottom number.</string>
+    <string name="tk_hint_fraction_simplify">Find the biggest number that divides both %1$s and %2$s. Here it is %3$s.</string>
+    <string name="tk_hint_make_ten">Break %1$s + %2$s into (%1$s + %3$s) + %4$s = 10 + %4$s.</string>
+    <string name="tk_hint_missing_addend">Think: %1$s − %2$s = ?</string>
+    <string name="tk_hint_missing_dividend">Think: %1$s × %2$s = ?</string>
+    <string name="tk_hint_missing_divisor">Think: %1$s × ? = %2$s.</string>
+    <string name="tk_hint_missing_factor">Count by %1$s until you reach %2$s. How many jumps is that?</string>
+    <string name="tk_hint_missing_minuend">Think: %1$s + %2$s = ?</string>
+    <string name="tk_hint_missing_subtrahend">Think: %1$s − %2$s = ?</string>
+    <string name="tk_hint_mixed_add">Add the whole numbers, then add the fractions. If the fractions make more than 1, carry it to the wholes.</string>
+    <string name="tk_hint_mixed_order">Work out the powers and roots first. Then multiply, then add.</string>
+    <string name="tk_hint_mixed_subtract">Turn both into improper fractions with the same bottom number, then subtract.</string>
+    <string name="tk_hint_mul_eleven">Times 11 for 1 to 9: write the digit twice. So 11 × %1$s is %1$s%1$s.</string>
+    <string name="tk_hint_mul_five">Times 5 is half of times 10: %1$s × 10 = %2$s, and half of that is the answer.</string>
+    <string name="tk_hint_mul_four">Times 4 is double, then double again: %1$s doubled is %2$s. Now double %2$s.</string>
+    <string name="tk_hint_mul_nine">%1$s × 9 = %1$s × 10 − %1$s = %2$s − %1$s.</string>
+    <string name="tk_hint_mul_one">Any number times 1 is itself.</string>
+    <string name="tk_hint_mul_one_less">Use a fact you know: %1$s × %3$s = %4$s. So %1$s × %2$s is one more %1$s.</string>
+    <string name="tk_hint_mul_partial">Split %2$s into %3$s + %4$s: (%1$s × %3$s) + (%1$s × %4$s) = %5$s + %6$s.</string>
+    <string name="tk_hint_mul_split_half">Think of %1$s × %2$s as (%1$s × %3$s) + (%1$s × %3$s) = %4$s + %4$s.</string>
+    <string name="tk_hint_mul_split_tens">Split %1$s into %3$s + %4$s: (%3$s × %2$s) + (%4$s × %2$s) = %5$s + %6$s.</string>
+    <string name="tk_hint_mul_ten">To multiply by 10, put a 0 on the end of %1$s.</string>
+    <string name="tk_hint_mul_tens">Work out %1$s × %2$s = %3$s, then put a 0 on the end.</string>
+    <string name="tk_hint_mul_twelve">Times 12 is times 10 plus times 2: %1$s × 10 = %2$s and %1$s × 2 = %3$s. Add them.</string>
+    <string name="tk_hint_mul_two">Times 2 is a double: %1$s + %1$s.</string>
+    <string name="tk_hint_mul_zero">Any number times 0 is 0.</string>
+    <string name="tk_hint_power">%1$s to the power of %2$s means %2$s copies of %1$s multiplied together.</string>
+    <string name="tk_hint_power_one">Any number to the power of 1 is itself.</string>
+    <string name="tk_hint_power_zero">Any number (except 0) to the power of 0 is 1.</string>
+    <string name="tk_hint_root">Which number times itself makes %1$s?</string>
+    <string name="tk_hint_sequence_down">Each number goes down by %1$s.</string>
+    <string name="tk_hint_sequence_up">Each number goes up by %1$s.</string>
+    <string name="tk_hint_square">%1$s² means %1$s × %1$s.</string>
+    <string name="tk_hint_sub_borrow">The ones digit %1$s is smaller than %2$s, so borrow 1 ten. Then the ones digit becomes %3$s.</string>
+    <string name="tk_hint_sub_bridge_ten">From %1$s, take away %2$s to get to 10. Then take away %3$s more.</string>
+    <string name="tk_hint_sub_columns">Subtract one column at a time, starting with the ones. Borrow when the top digit is smaller.</string>
+    <string name="tk_hint_sub_negative">Start at %1$s on the number line and count back %2$s. You will go past zero!</string>
+    <string name="tk_hint_sub_same">A number minus itself is 0.</string>
+    <string name="tk_hint_sub_tens_ones">Take away the tens first: %1$s − %2$s. Then take away %3$s more.</string>
+    <string name="tk_hint_sub_zero">Taking away 0 leaves the number the same.</string>
+    <string name="tk_hint_sudoku_box_last">Only %1$s is missing from box %2$s.</string>
+    <string name="tk_hint_sudoku_box_only_place">In box %2$s, %1$s can only go in this cell.</string>
+    <string name="tk_hint_sudoku_col_last">Only %1$s is missing from column %2$s.</string>
+    <string name="tk_hint_sudoku_col_only_place">In column %2$s, %1$s can only go in this cell.</string>
+    <string name="tk_hint_sudoku_mistake">Check row %1$s, column %2$s: that number doesn\'t belong there.</string>
+    <string name="tk_hint_sudoku_only_fit">Only %1$s fits in row %2$s, column %3$s: every other number is already in its row, column or box.</string>
+    <string name="tk_hint_sudoku_reveal">This one is tricky! The number here is %1$s.</string>
+    <string name="tk_hint_sudoku_row_last">Only %1$s is missing from row %2$s.</string>
+    <string name="tk_hint_sudoku_row_only_place">In row %2$s, %1$s can only go in this cell.</string>
+    <string name="tk_item_apples">apples</string>
+    <string name="tk_item_balloons">balloons</string>
+    <string name="tk_item_blocks">blocks</string>
+    <string name="tk_item_chicks">chicks</string>
+    <string name="tk_item_cookies">cookies</string>
+    <string name="tk_item_fish">fish</string>
+    <string name="tk_item_flowers">flowers</string>
+    <string name="tk_item_stars">stars</string>
+    <string name="tk_lesson_add_body">When you add, you join groups to find how many there are in all. On a number line, jump forward.</string>
+    <string name="tk_lesson_add_fractions_body">With the same bottom number, add the tops. Otherwise make the bottoms match first: 1/2 + 1/4 = 2/4 + 1/4 = 3/4.</string>
+    <string name="tk_lesson_add_fractions_title">Adding fractions</string>
+    <string name="tk_lesson_add_title">Adding puts groups together</string>
+    <string name="tk_lesson_array_body">An array shows multiplication as rows and columns: 7 rows of 8 dots make 56 dots.</string>
+    <string name="tk_lesson_array_title">Arrays</string>
+    <string name="tk_lesson_borrow_body">If the top digit is smaller, borrow 1 ten from the next column. In 62 − 28, the 2 becomes 12 and the 6 becomes 5.</string>
+    <string name="tk_lesson_borrow_title">Borrowing</string>
+    <string name="tk_lesson_carry_body">When a column adds up to 10 or more, write the ones digit and carry the 1 to the next column. In 47 + 38, 7 + 8 = 15: write 5 and carry 1.</string>
+    <string name="tk_lesson_carry_title">Carrying</string>
+    <string name="tk_lesson_count_body">Touch each object once and say the next number. The last number you say tells you how many there are.</string>
+    <string name="tk_lesson_count_title">Counting objects</string>
+    <string name="tk_lesson_count_up_body">Count back from the bigger number, or count up from the smaller one: from 8, count up 2 to get to 10, then 5 more to 15. That is 7.</string>
+    <string name="tk_lesson_count_up_title">Count back or count up</string>
+    <string name="tk_lesson_cube_body">A cube is a number times itself three times: 2³ = 2 × 2 × 2 = 8.</string>
+    <string name="tk_lesson_cube_title">Cubes</string>
+    <string name="tk_lesson_equivalent_body">Different fractions can be the same amount: 1/2 = 2/4 = 4/8. Multiply or divide the top and bottom by the same number.</string>
+    <string name="tk_lesson_equivalent_title">Equivalent fractions</string>
+    <string name="tk_lesson_groups_body">Multiplying adds equal groups. 3 × 4 means 3 groups of 4.</string>
+    <string name="tk_lesson_groups_title">Equal groups</string>
+    <string name="tk_lesson_make_ten_body">Break the smaller number to make 10 first: 8 + 7 = 8 + 2 + 5 = 10 + 5 = 15.</string>
+    <string name="tk_lesson_make_ten_title">Make a ten</string>
+    <string name="tk_lesson_mixed_body">A mixed number has a whole part and a fraction: 1 1/2 is one whole and one half, which is 3/2.</string>
+    <string name="tk_lesson_mixed_title">Mixed numbers</string>
+    <string name="tk_lesson_more_less_body">One more is the next number when you count up. One less is the number just before it.</string>
+    <string name="tk_lesson_more_less_title">One more, one less</string>
+    <string name="tk_lesson_negative_body">If you take away more than you have, the answer goes below zero: 4 − 9 = −5.</string>
+    <string name="tk_lesson_negative_title">Below zero</string>
+    <string name="tk_lesson_order_body">Do parentheses first, then powers and roots, then × and ÷, then + and −. So 3 + 4 × 2² = 3 + 4 × 4 = 3 + 16 = 19.</string>
+    <string name="tk_lesson_order_title">Order of operations</string>
+    <string name="tk_lesson_parts_body">A fraction is part of a whole. The bottom number says how many equal parts there are; the top number says how many you have.</string>
+    <string name="tk_lesson_parts_title">Parts of a whole</string>
+    <string name="tk_lesson_remainder_body">Sometimes some are left over. 17 ÷ 5 = 3 R 2, because 5 × 3 = 15 and 2 are left.</string>
+    <string name="tk_lesson_remainder_title">Remainders</string>
+    <string name="tk_lesson_root_body">A square root asks: which number times itself makes this? √49 = 7, because 7 × 7 = 49.</string>
+    <string name="tk_lesson_root_title">Square roots</string>
+    <string name="tk_lesson_share_body">Dividing shares things into equal groups. 12 ÷ 3 means 12 shared into 3 groups, with 4 in each.</string>
+    <string name="tk_lesson_share_title">Sharing equally</string>
+    <string name="tk_lesson_skip_body">Skip counting means jumping by the same amount each time: 2, 4, 6, 8, 10.</string>
+    <string name="tk_lesson_skip_title">Skip counting</string>
+    <string name="tk_lesson_square_body">A square number is a number times itself. 3² = 3 × 3 = 9: a 3 by 3 square of dots.</string>
+    <string name="tk_lesson_square_title">Squares</string>
+    <string name="tk_lesson_sub_body">Subtracting means taking some away to see how many are left. On a number line, jump back.</string>
+    <string name="tk_lesson_sub_title">Taking away</string>
+    <string name="tk_lesson_tens_ones_body">Add the tens, then add the ones: 34 + 25 = (30 + 20) + (4 + 5) = 50 + 9 = 59.</string>
+    <string name="tk_lesson_tens_ones_title">Tens and ones</string>
+    <string name="tk_lesson_tricks_body">×2 is a double, ×4 doubles twice, ×5 is half of ×10, ×10 adds a 0, and ×9 is ×10 minus one group.</string>
+    <string name="tk_lesson_tricks_title">Handy tricks</string>
+    <string name="tk_lesson_turn_body">You can multiply in any order: 3 × 5 is the same as 5 × 3. Turn the array and count again!</string>
+    <string name="tk_lesson_turn_title">Turn it around</string>
+    <string name="tk_lesson_undo_body">To work out 56 ÷ 8, ask: 8 times what makes 56? 8 × 7 = 56, so the answer is 7.</string>
+    <string name="tk_lesson_undo_title">Division undoes multiplication</string>
+    <string name="tk_puzzle_balance">Balance Scale</string>
+    <string name="tk_puzzle_balance_desc">Find the mystery number that balances the scale.</string>
+    <string name="tk_puzzle_bubble_pop">Bubble Pop</string>
+    <string name="tk_puzzle_bubble_pop_desc">Pop only the bubbles that match the rule.</string>
+    <string name="tk_puzzle_equation_grid">Equation Grid</string>
+    <string name="tk_puzzle_equation_grid_desc">Fill the blanks so every row and column is true.</string>
+    <string name="tk_puzzle_memory_match">Memory Match</string>
+    <string name="tk_puzzle_memory_match_desc">Flip cards to match each problem with its answer.</string>
+    <string name="tk_puzzle_missing_operator">Missing Operator</string>
+    <string name="tk_puzzle_missing_operator_desc">Pick the +, −, × or ÷ that makes the equation true.</string>
+    <string name="tk_puzzle_pyramid">Number Pyramid</string>
+    <string name="tk_puzzle_pyramid_desc">Each brick is the sum of the two bricks below it.</string>
+    <string name="tk_puzzle_sequence">Sequence Detective</string>
+    <string name="tk_puzzle_sequence_desc">Find the rule and the missing numbers.</string>
+    <string name="tk_puzzle_sliding">Sliding Tiles</string>
+    <string name="tk_puzzle_sliding_desc">Slide the tiles into order with the gap in the corner.</string>
+    <string name="tk_puzzle_sudoku">Sudoku</string>
+    <string name="tk_puzzle_sudoku_desc">Fill the grid so every row, column and box has each number once.</string>
+    <string name="tk_puzzle_target_number">Target Number</string>
+    <string name="tk_puzzle_target_number_desc">Use the tiles and + − × ÷ to make the target.</string>
+    <string name="tk_puzzle_true_false">True or False</string>
+    <string name="tk_puzzle_true_false_desc">Is the equation right? Decide fast!</string>
+    <string name="tk_q_add_more">Add %1$s more. How many %2$s now?</string>
+    <string name="tk_q_equivalent">Fill in the box to make the fractions equal.</string>
+    <string name="tk_q_find_missing">What number is missing?</string>
+    <string name="tk_q_how_many">How many %1$s?</string>
+    <string name="tk_q_missing_number">What number is missing?</string>
+    <string name="tk_q_simplify">Simplify the fraction.</string>
+    <string name="tk_q_skip_count">Count by %1$ss. What number is missing?</string>
+    <string name="tk_q_skip_count_back">Count back by %1$ss. What number is missing?</string>
+    <string name="tk_q_solve">What is the answer?</string>
+    <string name="tk_q_solve_remainder">Divide. Put the remainder after R.</string>
+    <string name="tk_q_solve_simplest">Work it out. Give the answer in simplest form.</string>
+    <string name="tk_q_take_away">Take away %1$s. How many %2$s are left?</string>
+    <string name="tk_q_what_fraction_shaded">What fraction is shaded?</string>
+    <string name="tk_q_which_fewer">Which group has fewer %1$s?</string>
+    <string name="tk_q_which_more">Which group has more %1$s?</string>
+    <string name="tk_rec_perfect">Perfect! Try the next tier when you\'re ready.</string>
+    <string name="tk_rec_tables_two">Practice %1$ss &amp; %2$ss tables next!</string>
+    <string name="tk_rec_table_one">Practice the %1$ss table next!</string>
+    <string name="tk_rec_topic">Practice %1$s next!</string>
+    <string name="tk_rule_add">Add %1$s each time.</string>
+    <string name="tk_rule_alternating">Add %1$s, then add %2$s, and repeat.</string>
+    <string name="tk_rule_cubes">Cube numbers: 1×1×1, 2×2×2, 3×3×3…</string>
+    <string name="tk_rule_double_plus_one">Double it, then add 1.</string>
+    <string name="tk_rule_fibonacci">Add the two numbers before it.</string>
+    <string name="tk_rule_multiply">Multiply by %1$s each time.</string>
+    <string name="tk_rule_squares">Square numbers: 1×1, 2×2, 3×3…</string>
+    <string name="tk_rule_subtract">Subtract %1$s each time.</string>
+    <string name="tk_rule_triangular">Add 2, then 3, then 4… (triangle numbers).</string>
+    <string name="tk_solver_err_character">I don\'t know the symbol \"%1$s\".</string>
+    <string name="tk_solver_err_divide_by_zero">You can\'t divide by zero.</string>
+    <string name="tk_solver_err_empty">Type a problem to solve.</string>
+    <string name="tk_solver_err_exponent">Exponents must be whole numbers.</string>
+    <string name="tk_solver_err_needs_equation">To find x, write an equation with an equals sign, like 2x + 5 = 13.</string>
+    <string name="tk_solver_err_negative_root">A negative number has no square root here.</string>
+    <string name="tk_solver_err_not_linear">I can solve equations where x is not squared or multiplied by x.</string>
+    <string name="tk_solver_err_parentheses">Check your parentheses: each ( needs a ).</string>
+    <string name="tk_solver_err_syntax">That doesn\'t look like a complete problem. Check for a missing number or sign.</string>
+    <string name="tk_solver_err_too_big">Those numbers are too big for me.</string>
+    <string name="tk_solver_note_already_number">That\'s already a number, so there is nothing to work out.</string>
+    <string name="tk_step_add_column">Add the %1$s column: %2$s.</string>
+    <string name="tk_step_add_column_carry">Add the %1$s column with the carry: %2$s.</string>
+    <string name="tk_step_add_column_single">The %1$s column has only %2$s. Write %2$s.</string>
+    <string name="tk_step_add_partials">Add the partial products: %1$s.</string>
+    <string name="tk_step_alg_add">Add %1$s to both sides: %2$s</string>
+    <string name="tk_step_alg_divide">Divide both sides by %1$s: %2$s</string>
+    <string name="tk_step_alg_negate">Multiply both sides by −1: %1$s</string>
+    <string name="tk_step_alg_simplify">Simplify each side: %1$s</string>
+    <string name="tk_step_alg_subtract">Subtract %1$s from both sides: %2$s</string>
+    <string name="tk_step_alg_swap">Swap the sides so x is on the left: %1$s</string>
+    <string name="tk_step_calc">%1$s</string>
+    <string name="tk_step_check_sides">Left side: %1$s. Right side: %2$s.</string>
+    <string name="tk_step_div_bring_down">Bring down %1$s to make %2$s.</string>
+    <string name="tk_step_div_goes_into">%1$s goes into %2$s %3$s times (%3$s × %1$s = %4$s). Subtract: %2$s − %4$s = %5$s.</string>
+    <string name="tk_step_div_goes_into_one">%1$s goes into %2$s %3$s time (%3$s × %1$s = %4$s). Subtract: %2$s − %4$s = %5$s.</string>
+    <string name="tk_step_div_too_small">%1$s is bigger than %2$s, so it goes in 0 times. The remainder is %2$s.</string>
+    <string name="tk_step_frac_add_numerators">Add the numerators: %1$s.</string>
+    <string name="tk_step_frac_already_simple">%1$s and %2$s share no common factor other than 1, so this is the simplest form.</string>
+    <string name="tk_step_frac_convert">Convert the fractions: %1$s and %2$s.</string>
+    <string name="tk_step_frac_flip">To divide by %2$s, flip it and multiply: %1$s × %3$s.</string>
+    <string name="tk_step_frac_lcd">Find the Least Common Denominator (LCD) of %1$s and %2$s: %3$s.</string>
+    <string name="tk_step_frac_mixed">As a mixed number: %1$s.</string>
+    <string name="tk_step_frac_multiply">Multiply the numerators and the denominators: %1$s.</string>
+    <string name="tk_step_frac_same_den_add">The denominators are both %1$s, so add the numerators: %2$s.</string>
+    <string name="tk_step_frac_same_den_subtract">The denominators are both %1$s, so subtract the numerators: %2$s.</string>
+    <string name="tk_step_frac_simplify">Divide the top and bottom by %1$s: %2$s.</string>
+    <string name="tk_step_frac_subtract_numerators">Subtract the numerators: %1$s.</string>
+    <string name="tk_step_join">%1$s %2$s</string>
+    <string name="tk_step_mul_digit">Multiply the %1$s digit: %2$s × %3$s = %4$s.</string>
+    <string name="tk_step_mul_digit_carry">Multiply the %1$s digit: %2$s × %3$s = %4$s, plus the carried %5$s makes %6$s.</string>
+    <string name="tk_step_mul_partial">Multiply %1$s × %2$s = %3$s.</string>
+    <string name="tk_step_sub_borrow">In the %1$s column, %2$s is smaller than %3$s. Borrow 1 %4$s from the %5$s, which becomes %6$s. Then %7$s.</string>
+    <string name="tk_step_sub_borrow_chain">In the %1$s column, %2$s is smaller than %3$s, and the %4$s column has 0. Borrow 1 %5$s from the %6$s, which becomes %7$s; each 0 on the way becomes 9. Then %8$s.</string>
+    <string name="tk_step_sub_column">Subtract in the %1$s column: %2$s.</string>
+    <string name="tk_step_sub_column_single">The %1$s column has nothing to take away, so write %2$s.</string>
+    <string name="tk_step_title_add">Add</string>
+    <string name="tk_step_title_add_numerators">Add the tops</string>
+    <string name="tk_step_title_balance">Balance</string>
+    <string name="tk_step_title_bring_down">Bring down</string>
+    <string name="tk_step_title_calculate">Calculate</string>
+    <string name="tk_step_title_check">Check</string>
+    <string name="tk_step_title_column">The %1$s column</string>
+    <string name="tk_step_title_convert">Convert</string>
+    <string name="tk_step_title_divide">Divide</string>
+    <string name="tk_step_title_done">Done</string>
+    <string name="tk_step_title_exponents">Exponents</string>
+    <string name="tk_step_title_flip">Flip</string>
+    <string name="tk_step_title_lcd">Common denominator</string>
+    <string name="tk_step_title_mixed">Mixed number</string>
+    <string name="tk_step_title_multiply">Multiply</string>
+    <string name="tk_step_title_parentheses">Parentheses</string>
+    <string name="tk_step_title_partial">Partial product</string>
+    <string name="tk_step_title_roots">Square roots</string>
+    <string name="tk_step_title_simplify">Simplify</string>
+    <string name="tk_step_title_subtract">Subtract</string>
+    <string name="tk_step_title_subtract_numerators">Subtract the tops</string>
+    <string name="tk_step_title_swap">Swap sides</string>
+    <string name="tk_step_write">Write %1$s.</string>
+    <string name="tk_step_write_carry">Write %1$s, carry %2$s to the %3$s column.</string>
+    <string name="tk_theme_chalkboard">Chalkboard</string>
+    <string name="tk_theme_forest">Forest</string>
+    <string name="tk_theme_neon">Neon</string>
+    <string name="tk_theme_ocean">Ocean</string>
+    <string name="tk_theme_space">Space</string>
+    <string name="tk_theme_sunny">Sunny</string>
+    <string name="tk_topic_addition">Addition</string>
+    <string name="tk_topic_counting">Counting</string>
+    <string name="tk_topic_division">Division</string>
+    <string name="tk_topic_exponents">Exponents &amp; Roots</string>
+    <string name="tk_topic_fractions">Fractions</string>
+    <string name="tk_topic_multiplication">Multiplication</string>
+    <string name="tk_topic_subtraction">Subtraction</string>
+    <string name="tk_trick_eights">Times 8: double, double, and double again.</string>
+    <string name="tk_trick_elevens">Times 11 (up to 9): write the digit twice, like 11 × 7 = 77.</string>
+    <string name="tk_trick_fives">Times 5 always ends in 0 or 5. It is half of times 10.</string>
+    <string name="tk_trick_fours">Times 4: double it, then double it again.</string>
+    <string name="tk_trick_nines_fingers">The 9s finger trick: hold up 10 fingers and fold down finger number %1$s. The fingers to its left are the tens, and the fingers to its right are the ones.</string>
+    <string name="tk_trick_ones">Anything times 1 stays the same.</string>
+    <string name="tk_trick_sevens">Times 7 is times 5 plus times 2: 7 × 8 = 40 + 16 = 56.</string>
+    <string name="tk_trick_sixes">Times 6 is times 5 plus one more group.</string>
+    <string name="tk_trick_tens">Times 10: put a 0 on the end.</string>
+    <string name="tk_trick_threes">Times 3: double it, then add one more group.</string>
+    <string name="tk_trick_twelves">Times 12 is times 10 plus times 2.</string>
+    <string name="tk_trick_twos">Times 2 is a double.</string>
+    <string name="tk_unit_hundred">hundred</string>
+    <string name="tk_unit_hundred_thousand">hundred thousand</string>
+    <string name="tk_unit_million">million</string>
+    <string name="tk_unit_place">place %1$s</string>
+    <string name="tk_unit_ten">ten</string>
+    <string name="tk_unit_ten_thousand">ten thousand</string>
+    <string name="tk_unit_thousand">thousand</string>
+</resources>
